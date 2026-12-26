@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Order placed{% endblock %}
+{% block main %}
+<section class="page">
+  <h1>Order placed</h1>
+  <p class="lede">Your {{ order.name }} is yours for {{ order.price|rupees }}. The card in the box reads:</p>
+  <p class="flag"><code>{{ flag }}</code></p>
+  <p class="aside">{% if order.price < 100 %}We might have noticed {{ order.price|rupees }}. Would we have noticed a fair-looking price, like {{ 499|rupees }}?{% else %}{{ order.price|rupees }} looks fair enough that nobody here thought to check it.{% endif %}</p>
+</section>
+{% endblock %}

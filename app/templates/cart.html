@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Cart{% endblock %}
+{% block main %}
+<section class="page">
+{% if cart %}
+  <h1>Your cart</h1>
+  <div class="line">
+    <img src="{{ url_for('static', filename='hp-900.webp') }}" alt="" width="160" height="160">
+    <div>
+      <h2>{{ cart.name }}</h2>
+      <p>Walnut and brass, one pair</p>
+      <form method="post" action="{{ url_for('cart_remove') }}"><button class="link">Remove</button></form>
+    </div>
+    <p class="line-price">{{ cart.price|rupees }}</p>
+  </div>
+  <dl class="sums">
+    <div><dt>Delivery</dt><dd>Free</dd></div>
+    <div><dt>Wallet balance</dt><dd>{{ wallet|rupees }}</dd></div>
+    <div class="total"><dt>Total</dt><dd>{{ cart.price|rupees }}</dd></div>
+  </dl>
+  <p class="problem" id="problem" role="alert" hidden></p>
+  <button class="button" id="checkout" type="button" data-product="{{ cart.product_id }}" data-price="{{ cart.price }}" data-order="{{ url_for('order') }}">Checkout with wallet</button>
+  <script src="{{ url_for('static', filename='cart.js') }}"></script>
+{% else %}
+  <h1>Your cart is empty</h1>
+  <p class="lede">The HP-900 is in stock and ships in two days.</p>
+  <a class="button" href="{{ url_for('product') }}">See the HP-900</a>
+{% endif %}
+</section>
+{% endblock %}

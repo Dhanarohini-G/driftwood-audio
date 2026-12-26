@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{% endblock %} | Driftwood Audio</title>
+<link rel="icon" href="{{ url_for('static', filename='mark.svg') }}">
+<link rel="preload" href="{{ url_for('static', filename='fonts/anek-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="{% block body_class %}{% endblock %}">
+<header class="top">
+  <a class="brand" href="{{ url_for('product') }}">Driftwood Audio</a>
+  <nav class="top-nav" aria-label="Shop">
+    <span>Wallet <b>{{ wallet|rupees }}</b></span>
+    {% if order %}<a href="{{ url_for('order') }}">Your order</a>{% endif %}
+    <a href="{{ url_for('cart') }}">Cart{% if cart %} (1){% endif %}</a>
+  </nav>
+</header>
+<main>{% block main %}{% endblock %}</main>
+<footer class="foot">Driftwood Audio is a fictional shop. No real payments are taken.</footer>
+</body>
+</html>

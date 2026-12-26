@@ -1,0 +1,10 @@
+# Render Blueprint: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: driftwood-audio
+    runtime: docker
+    plan: free
+    healthCheckPath: /status
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
